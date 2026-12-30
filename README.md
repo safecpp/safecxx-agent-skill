@@ -84,3 +84,8 @@ CompileFlags:
   Compiler: /path/to/bin/clang++
   Add: [-std=c++20]
 ```
+
+## Licence
+
+Apache License v2.0 with LLVM Exceptions, the licence of the compiler. See
+`LICENSE`.
