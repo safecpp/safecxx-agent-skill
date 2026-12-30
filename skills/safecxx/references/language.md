@@ -33,6 +33,17 @@ or doing arithmetic on a raw pointer, calling a function not declared `safe`,
 reading a union member, naming a mutable global, `delete`, `throw`, `try`,
 inline assembly. Borrow checking applies inside `unsafe` blocks too.
 
+Every `unsafe` says why it is sound, in a comment that starts with
+`SAFETY:` on the lines immediately above it, as in Rust:
+
+```cpp
+// SAFETY: p comes from v.data(), and i < v.size() was checked above.
+unsafe { x = p[i]; }
+```
+
+The comment states what makes the operation valid here, not what it does. A
+reviewer reads these comments to check the code the compiler can't.
+
 A `const` variable at namespace scope follows Rust's rules for `static`: safe
 code can name it if its initializer is a constant expression and its type is
 `sync`, and it is never destroyed. `static const string s("text")` is not a

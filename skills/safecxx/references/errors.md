@@ -40,7 +40,8 @@ note: wrap the statement in an 'unsafe' block
 
 First look for a std2 replacement (`std2::println`, std2 containers and
 strings). If there is none, wrap the smallest statement in
-`unsafe { ... }` and add a comment saying why it is sound. Other operations
+`unsafe { ... }` and write a `// SAFETY:` comment immediately above it
+saying why it is sound. Other operations
 in the same family: pointer dereference or arithmetic, union member access,
 mutable globals, `delete`, `throw`, `try`. For a raw pointer held in a class,
 `unsafe` on the member (`unsafe int* p;`) is an alternative to repeated

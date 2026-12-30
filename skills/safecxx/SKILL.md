@@ -59,6 +59,10 @@ lifted by `unsafe`, and they point at a real aliasing problem.
   Call with `obj.get()` / `mut obj.set(1)`.
 - **No exceptions in safe code.** Return `std2::expected<T, E>` or
   `std2::optional<T>`; panics abort.
+- **Every `unsafe` has a `// SAFETY:` comment immediately above it** that
+  says why the operation is valid there: `// SAFETY: i < n was checked`.
+  Keep the block to the smallest statement. Don't use `unsafe` to get past
+  a borrow error; it doesn't lift them.
 - **Don't drop a result.** `expected`, a guard from `lock()` or `borrow()`,
   and anything from a `try_` or `checked_` function are `[[nodiscard]]`. A
   panicking call (`v[i]`, `push_back` out of memory) has a form that reports
@@ -106,4 +110,5 @@ Safe C++ spelling (`references/language.md` has both columns). From C++:
 mark functions `safe` from the leaves upward, turn `T&` parameters into
 `const T^` / `T^`, `std::` types into `std2::`, exceptions into `expected`,
 inheritance into interfaces, and move every remaining raw-pointer operation
-into a small `unsafe` block with a comment that says why it is sound.
+into a small `unsafe` block with a `// SAFETY:` comment immediately above
+it that says why it is sound.
