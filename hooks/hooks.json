@@ -1,0 +1,18 @@
+{
+  "description": "Compile a file that has '#feature on safety' after each edit and return the errors",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/check.py", "--hook"],
+            "timeout": 90
+          }
+        ]
+      }
+    ]
+  }
+}

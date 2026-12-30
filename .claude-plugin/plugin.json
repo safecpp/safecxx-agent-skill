@@ -1,0 +1,5 @@
+{
+  "name": "safecxx",
+  "description": "Write and fix code in the Safe C++ dialect: language reference, compiler check after every edit, and clangd from the fork",
+  "version": "0.2.0"
+}

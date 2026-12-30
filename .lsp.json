@@ -1,0 +1,17 @@
+{
+  "safecxx-clangd": {
+    "command": "${CLAUDE_PLUGIN_ROOT}/scripts/clangd.sh",
+    "args": ["--background-index", "--header-insertion=never"],
+    "extensionToLanguage": {
+      ".cpp": "cpp",
+      ".cc": "cpp",
+      ".cxx": "cpp",
+      ".c++": "cpp",
+      ".h": "cpp",
+      ".hh": "cpp",
+      ".hpp": "cpp",
+      ".hxx": "cpp"
+    },
+    "startupTimeout": 30000
+  }
+}
