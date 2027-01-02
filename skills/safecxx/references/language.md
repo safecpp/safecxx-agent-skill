@@ -300,6 +300,32 @@ With `-fsafecxx-overflow-panic`, signed overflow and an out-of-range shift
 count panic. Division by zero always panics. Use `std2::checked_add` and the
 like where overflow has to be handled.
 
+## Constant expressions
+
+`constexpr` works as in C++, and is Rust's `const fn`. A `constexpr` safe
+function can use borrows, slices (`s[i]`, `(*s)~length`), tuples, `choice`
+and `match`, including arms that `return`, `break` or `continue` and
+`return? r`. An index outside a slice, which panics when the program runs,
+is a compile error in a constant expression.
+
+```c++
+constexpr int sum(const [int; dyn]^ s) safe {
+  int t = 0;
+  for (std::size_t i = 0; i < (*s)~length; ++i) t += s[i];
+  return t;
+}
+constexpr [int; 3] values{1, 2, 3};
+static_assert(sum(^const values) == 6);
+constexpr std2::string_view name = "options";      // a constant view
+constexpr const [int; dyn]^ all = ^const values;   // a constant slice
+```
+
+In std2 the types that don't allocate are usable: `string_view`, `optional`,
+`expected`, slices and the algorithms on them (`sort`, `subslice`), checked
+arithmetic, `parse<T>` for integers, tuples. `vector`, `string`, `box` and
+the other containers are not, as in Rust. `rel` of an object with a
+destructor is not a constant expression.
+
 ## Not available
 
 - `throw` / `try` in safe code (use `std2::expected`).
