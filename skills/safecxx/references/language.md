@@ -298,7 +298,12 @@ Signed overflow wraps around, a shift count is taken modulo the width, and a
 floating-point number converted to an integer type saturates (0 for a NaN).
 With `-fsafecxx-overflow-panic`, signed overflow and an out-of-range shift
 count panic. Division by zero always panics. Use `std2::checked_add` and the
-like where overflow has to be handled.
+like where overflow has to be handled: `add`, `sub`, `mul`, `neg`, `abs` and
+`pow` each have a `checked_` form that returns an `optional` and an
+`overflowing_` form that returns `(value, bool)`. There are `wrapping_`
+forms of all but `abs`, and `saturating_` forms of `add`, `sub`, `mul` and
+`pow`. `std2::pow(base, exp)` is the power of an integer and panics if it
+doesn't fit; `std2::signum` is the sign.
 
 ## Constant expressions
 
